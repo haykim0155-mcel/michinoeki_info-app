@@ -154,37 +154,62 @@
       color: #0f172a !important;
     }
 
-    /* 行ごとのカラーテーマ */
-    /* 行ごとのカラーテーマ */
-    /* 基本・駅情報（2〜5行目） */
-    tr:nth-child(2) .cat-blue, tr:nth-child(3) .cat-blue { background: #0284c7 !important; }
-    tr:nth-child(2) .sub-lbl, tr:nth-child(3) .sub-lbl, tr:nth-child(4) .sub-lbl, tr:nth-child(5) .sub-lbl { background: #e0f2fe !important; }
+    /* 行ごとのカラーテーマ（クラス指定でずれ防止） */
+    .bg-basic-cat { background: #0284c7 !important; }
+    .bg-basic-sub { background: #e0f2fe !important; }
 
-    /* 食事行（6〜9行目：4行構成・鮮やかなグリーン系） */
-    tr:nth-child(6) .cat-blue, tr:nth-child(7) .cat-blue, tr:nth-child(8) .cat-blue, tr:nth-child(9) .cat-blue { background: #15803d !important; }
-    tr:nth-child(6) .sub-lbl, tr:nth-child(7) .sub-lbl, tr:nth-child(8) .sub-lbl, tr:nth-child(9) .sub-lbl { background: #dcfce7 !important; }
-    /* 食事「合計」見出しセル用のアクセントグリーン（画像準拠） */
+    .bg-feature-cat { background: #0369a1 !important; }
+    .bg-feature-val {
+      background: #f8fafc !important;
+      text-align: left !important;
+      padding: 6px 8px !important;
+      line-height: 1.45 !important;
+      height: auto !important;
+      font-weight: 700 !important;
+    }
+
+    /* アコーディオン開閉バー */
+    .accordion-bar-cell {
+      background: #f1f5f9 !important;
+      padding: 6px 8px !important;
+      height: auto !important;
+    }
+    .accordion-toggle-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #1e3a8a, #2b5797);
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .accordion-toggle-btn:hover { opacity: 0.92; }
+
+    /* 詳細ブロック（食事以下）のカラーテーマ */
+    .bg-meal-cat { background: #15803d !important; }
+    .bg-meal-sub { background: #dcfce7 !important; }
     .sub-lbl-total { background: #84cc16 !important; color: #000000 !important; font-weight: 900 !important; text-align: center; }
 
-    /* 物販行（10行目：温かみのあるゴールド・イエロー系） */
-    tr:nth-child(10) .cat-blue { background: #b45309 !important; }
-    tr:nth-child(10) .sub-lbl { background: #fef9c3 !important; }
+    .bg-shop-cat { background: #b45309 !important; }
+    .bg-shop-sub { background: #fef9c3 !important; }
 
-    /* 通信行（11行目：鮮やかなオレンジ系） */
-    tr:nth-child(11) .cat-blue { background: #c2410c !important; }
-    tr:nth-child(11) .sub-lbl { background: #ffedd5 !important; }
+    .bg-tel-cat { background: #c2410c !important; }
+    .bg-tel-sub { background: #ffedd5 !important; }
 
-    /* 施設行（12〜14行目：深みのある朱色/ローズ系） */
-    tr:nth-child(12) .cat-blue, tr:nth-child(13) .cat-blue, tr:nth-child(14) .cat-blue { background: #be123c !important; }
-    tr:nth-child(12) .sub-lbl, tr:nth-child(13) .sub-lbl, tr:nth-child(14) .sub-lbl { background: #ffe4e6 !important; }
+    .bg-fac-cat { background: #be123c !important; }
+    .bg-fac-sub { background: #ffe4e6 !important; }
 
-    /* 最寄入浴行（15行目：深みのあるブルー/ネイビー） */
-    tr:nth-child(15) .cat-blue { background: #1e3a8a !important; }
-    tr:nth-child(15) .sub-lbl { background: #dbeafe !important; }
+    .bg-spa-cat { background: #1e3a8a !important; }
+    .bg-spa-sub { background: #dbeafe !important; }
 
-    /* その他（16行目） */
-    tr:nth-child(16) .cat-blue { background: #334155 !important; }
-    tr:nth-child(16) .sub-lbl { background: #f1f5f9 !important; }
+    .bg-oth-cat { background: #334155 !important; }
+    .bg-oth-sub { background: #f1f5f9 !important; }
 
     /* 値セル */
     .val-cell {
@@ -270,6 +295,48 @@
     .lock-input {
       width: 100%; padding: 10px; font-size: 16px; border: 1px solid #94a3b8;
       border-radius: 8px; margin: 15px 0; text-align: center; font-weight: bold;
+    }
+    /* カメラアイコンボタン（カードヘッダー用） */
+    .photo-btn {
+      background: #e11d48; color: #fff; border: none; border-radius: 5px;
+      padding: 2px 6px; font-size: 13px; line-height: 1.2; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .photo-btn:hover { background: #be123c; }
+
+    /* 写真ライトボックス（重畳表示） */
+    .photo-modal-overlay {
+      display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.88); z-index: 10000;
+      flex-direction: column; justify-content: center; align-items: center;
+      user-select: none;
+    }
+    .photo-close-btn {
+      position: absolute; top: 15px; right: 20px; background: rgba(255,255,255,0.2);
+      color: #fff; border: 1px solid #fff; border-radius: 50%; width: 38px; height: 38px;
+      font-size: 22px; font-weight: bold; cursor: pointer; z-index: 10002;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .photo-stage {
+      position: relative; width: 92%; max-width: 720px; height: 72vh;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .photo-stage img {
+      max-width: 100%; max-height: 100%; border-radius: 8px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.6); object-fit: contain;
+    }
+    .photo-nav-btn {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      background: rgba(0, 0, 0, 0.55); color: #fff; border: 1px solid rgba(255,255,255,0.5);
+      border-radius: 50%; width: 42px; height: 42px; font-size: 18px; font-weight: bold;
+      cursor: pointer; z-index: 10001; display: flex; align-items: center; justify-content: center;
+    }
+    .photo-nav-prev { left: 8px; }
+    .photo-nav-next { right: 8px; }
+    .photo-caption {
+      color: #fff; font-size: 14px; font-weight: bold; margin-top: 12px;
+      text-align: center; background: rgba(255,255,255,0.12);
+      padding: 6px 16px; border-radius: 20px;
     }
   </style>
 
@@ -515,6 +582,16 @@
 
       </div>
     </div>
+  </div>
+  <!-- 写真スライドモーダル -->
+  <div id="photoModal" class="photo-modal-overlay" onclick="if(event.target.id==='photoModal') closePhotoModal()">
+    <button type="button" class="photo-close-btn" onclick="closePhotoModal()">✕</button>
+    <div class="photo-stage" id="photoStage">
+      <button type="button" class="photo-nav-btn photo-nav-prev" onclick="changePhotoSlide(-1)">◀</button>
+      <img id="photoModalImg" src="" alt="道の駅写真">
+      <button type="button" class="photo-nav-btn photo-nav-next" onclick="changePhotoSlide(1)">▶</button>
+    </div>
+    <div id="photoCaption" class="photo-caption"></div>
   </div>
 
   <script src="michinoeki_data.js"></script>
@@ -1059,8 +1136,9 @@
         const aGolf = st.attachments?.park_golf;
         const aDog = st.attachments?.dog_run;
 
-        const hsDist = st.hot_spring?.distance || st.attachments?.hot_spring_dist;
-        const lastVisitVal = st.last_visit || st.last_updated || '－';
+        const featureVal = st.feature || '－';
+        const detailBodyId = `st_detail_${st.id}`;
+        const detailBtnId = `st_detail_btn_${st.id}`;
 
         const blockHtml = `
           <div class="station-block" id="st_card_${idx + 1}" style="scroll-margin-top: 10px;">
@@ -1075,146 +1153,167 @@
                 <col style="width:14%;">
               </colgroup>
               
-              <!-- 1行目：駅名（右端に「北の道の駅」リンク配置） -->
+              <!-- 1行目：駅名（右端にカメラボタン ＆ 「北の道の駅」リンク配置） -->
               <tr>
                 <th class="cat-blue">駅名</th>
-                <td colspan="6" style="padding: 0 8px;">
-                  <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
-                    <!-- 左側：駅名（ルート案内） -->
-                    <span class="nav-link" onclick="openNav('${safeName}', ${stLocationJson}, '${safeCity}')" title="Google Mapsでルート案内を開く" style="font-weight:bold; font-size:13px;">
-                      📍 ${st.name}
+                <td colspan="6" style="padding: 0 6px;">
+                  <div style="display: flex; justify-content: space-between; align-items: center; width: 100%; gap: 4px;">
+                    <!-- 左側：駅名（ルート案内・絵文字なしで横幅確保） -->
+                    <span class="nav-link" onclick="openNav('${safeName}', ${stLocationJson}, '${safeCity}')" title="Google Mapsでルート案内を開く" style="font-weight:bold; font-size:13px; text-align:left;">
+                      ${st.name}
                     </span>
                     
-                    <!-- 右側：北の道の駅 リンクボタン -->
-                    ${ (st.url_id || st.official_url_id) ? '<a href="https://hokkaido-michinoeki.jp/michinoeki/' + (st.url_id || st.official_url_id) + '/" target="_blank" rel="noopener noreferrer" style="color: #2b5797; text-decoration: underline; font-weight: bold; font-size: 11px; white-space: nowrap;">🌐 北の道の駅</a>' : '' }
+                    <!-- 右側：カメラアイコン ＆ 北の道の駅 リンクボタン -->
+                    <div style="display: flex; align-items: center; gap: 6px; flex-shrink: 0;">
+                      ${ (st.photos && st.photos.length > 0) ? `<button type="button" class="photo-btn" onclick="openPhotoModal(${st.id})" title="写真を表示（${st.photos.length}枚）">📷</button>` : '' }
+                      ${ (st.url_id || st.official_url_id) ? '<a href="https://hokkaido-michinoeki.jp/michinoeki/' + (st.url_id || st.official_url_id) + '/" target="_blank" rel="noopener noreferrer" style="color: #2b5797; text-decoration: underline; font-weight: bold; font-size: 11px; white-space: nowrap;">🌐 北の道の駅</a>' : '' }
+                    </div>
                   </div>
                 </td>
               </tr>
 
               <!-- 2行目：基本属性 -->
               <tr>
-                <th class="cat-blue">登録順</th>
+                <th class="cat-blue bg-basic-cat">登録順</th>
                 <td>${fmt(st.order || st.id)}</td>
-                <th class="cat-blue">エリア</th>
+                <th class="cat-blue bg-basic-cat">エリア</th>
                 <td>${fmt(st.area)}</td>
-                <th class="cat-blue">市町村</th>
+                <th class="cat-blue bg-basic-cat">市町村</th>
                 <td colspan="2" style="text-align:left; padding-left:8px;">${fmt(st.city)}</td>
               </tr>
 
               <!-- 3-5行目：駅情報・営業時間・定休日 -->
               <tr>
-                <th class="cat-blue" rowspan="3">駅情報<br>営業時間<br>定休日</th>
-                <td class="sub-lbl">登録年度</td>
+                <th class="cat-blue bg-basic-cat" rowspan="3">駅情報<br>営業時間<br>定休日</th>
+                <td class="sub-lbl bg-basic-sub">登録年度</td>
                 <td colspan="2">${fmt(regYear)}</td>
-                <td class="sub-lbl">スタンプ</td>
+                <td class="sub-lbl bg-basic-sub">スタンプ</td>
                 <td colspan="2">${fmt(stampVal)}</td>
               </tr>
               <tr>
-                <td class="sub-lbl">夏時間</td>
+                <td class="sub-lbl bg-basic-sub">夏時間</td>
                 <td colspan="2">${fmt(hSummer)}</td>
-                <td class="sub-lbl">冬時間</td>
+                <td class="sub-lbl bg-basic-sub">冬時間</td>
                 <td colspan="2">${fmt(hWinter)}</td>
               </tr>
               <tr>
-                <td class="sub-lbl">定期</td>
+                <td class="sub-lbl bg-basic-sub">定期</td>
                 <td colspan="2">${fmt(cReg)}</td>
-                <td class="sub-lbl">特別</td>
+                <td class="sub-lbl bg-basic-sub">特別</td>
                 <td colspan="2">${fmt(cSpec)}</td>
               </tr>
 
-              <!-- 6-9行目：食事（4行構成） -->
+              <!-- 6行目：特徴（高さ自動調整・ここまで無料枠） -->
               <tr>
-                <th class="cat-blue" rowspan="4">食事</th>
-                <td class="sub-lbl-total" rowspan="3">合計</td>
-                <td rowspan="3" style="font-size:14px; font-weight:900;">${fmt(mTotal)}</td>
-                <td class="sub-lbl">内総合</td>
-                <td>${fmt(mInGen)}</td>
-                <td class="sub-lbl">外総合</td>
-                <td>${fmt(mOutGen)}</td>
-              </tr>
-              <tr>
-                <td class="sub-lbl">内軽食</td>
-                <td>${fmt(mInSnack)}</td>
-                <td class="sub-lbl">外軽食</td>
-                <td>${fmt(mOutSnack)}</td>
-              </tr>
-              <tr>
-                <td class="sub-lbl">内サイド</td>
-                <td>${fmt(mInSide)}</td>
-                <td class="sub-lbl">外サイド</td>
-                <td>${fmt(mOutSide)}</td>
-              </tr>
-              <tr>
-                <td class="sub-lbl">その他</td>
-                <td>${fmt(mOtherCnt)}</td>
-                <td colspan="4" style="text-align:left; padding:0 8px;">${fmt(mOtherTxt)}</td>
+                <th class="cat-blue bg-feature-cat">特徴</th>
+                <td colspan="6" class="bg-feature-val">${fmt(featureVal)}</td>
               </tr>
 
-              <!-- 10行目：物販 -->
+              <!-- 7行目：詳細データ アコーディオン開閉バー -->
               <tr>
-                <th class="cat-blue">物販</th>
-                <td class="sub-lbl">内売店</td>
-                <td>${fmt(sInside)}</td>
-                <td class="sub-lbl">外売店</td>
-                <td>${fmt(sOutside)}</td>
-                <td class="sub-lbl">物産店</td>
-                <td>${fmt(sLocal)}</td>
+                <td colspan="7" class="accordion-bar-cell">
+                  <button type="button" id="${detailBtnId}" class="accordion-toggle-btn" onclick="toggleStationDetail(${st.id})">
+                    ▼ 詳細情報（食事・売店・通信・施設・温泉）を表示
+                  </button>
+                </td>
               </tr>
 
-              <!-- 11行目：通信 -->
-              <tr>
-                <th class="cat-blue">通信</th>
-                <td class="sub-lbl">Wi-Fi</td>
-                <td>${fmt(tWifi)}</td>
-                <td class="sub-lbl">ｸﾚｼﾞｯﾄ</td>
-                <td>${fmt(tCard)}</td>
-                <td class="sub-lbl">QR等</td>
-                <td>${fmt(tQr)}</td>
-              </tr>
+              <!-- 8行目以降：詳細データ本体（初期状態は折りたたみ） -->
+              <tbody id="${detailBodyId}" style="display: none;">
+                <!-- 食事（4行構成） -->
+                <tr>
+                  <th class="cat-blue bg-meal-cat" rowspan="4">食事</th>
+                  <td class="sub-lbl-total" rowspan="3">合計</td>
+                  <td rowspan="3" style="font-size:14px; font-weight:900;">${fmt(mTotal)}</td>
+                  <td class="sub-lbl bg-meal-sub">内総合</td>
+                  <td>${fmt(mInGen)}</td>
+                  <td class="sub-lbl bg-meal-sub">外総合</td>
+                  <td>${fmt(mOutGen)}</td>
+                </tr>
+                <tr>
+                  <td class="sub-lbl bg-meal-sub">内軽食</td>
+                  <td>${fmt(mInSnack)}</td>
+                  <td class="sub-lbl bg-meal-sub">外軽食</td>
+                  <td>${fmt(mOutSnack)}</td>
+                </tr>
+                <tr>
+                  <td class="sub-lbl bg-meal-sub">内サイド</td>
+                  <td>${fmt(mInSide)}</td>
+                  <td class="sub-lbl bg-meal-sub">外サイド</td>
+                  <td>${fmt(mOutSide)}</td>
+                </tr>
+                <tr>
+                  <td class="sub-lbl bg-meal-sub">その他</td>
+                  <td>${fmt(mOtherCnt)}</td>
+                  <td colspan="4" style="text-align:left; padding:0 8px;">${fmt(mOtherTxt)}</td>
+                </tr>
 
-              <!-- 12-14行目：施設 -->
-              <tr>
-                <th class="cat-blue" rowspan="3">施設</th>
-                <td class="sub-lbl">案内所</td>
-                <td>${fmt(fInfo)}</td>
-                <td class="sub-lbl">内休憩</td>
-                <td>${fmt(fInRest)}</td>
-                <td class="sub-lbl">外休憩</td>
-                <td>${fmt(fOutRest)}</td>
-              </tr>
-              <tr>
-                <td class="sub-lbl">授乳専用</td>
-                <td>${fmt(fNursing)}</td>
-                <td class="sub-lbl">ｷｯｽﾞｴﾘｱ</td>
-                <td>${fmt(fKids)}</td>
-                <td class="sub-lbl">ホテル</td>
-                <td>${fmt(aHotel)}</td>
-              </tr>
-              <tr>
-                <td class="sub-lbl">公園</td>
-                <td>${fmt(aPark)}</td>
-                <td class="sub-lbl">ﾊﾟｰｸｺﾞﾙﾌ</td>
-                <td>${fmt(aGolf)}</td>
-                <td class="sub-lbl">ﾄﾞｯｸﾞﾗﾝ</td>
-                <td>${fmt(aDog)}</td>
-              </tr>
+                <!-- 物販 -->
+                <tr>
+                  <th class="cat-blue bg-shop-cat">物販</th>
+                  <td class="sub-lbl bg-shop-sub">内売店</td>
+                  <td>${fmt(sInside)}</td>
+                  <td class="sub-lbl bg-shop-sub">外売店</td>
+                  <td>${fmt(sOutside)}</td>
+                  <td class="sub-lbl bg-shop-sub">物産店</td>
+                  <td>${fmt(sLocal)}</td>
+                </tr>
 
-              <!-- 15行目：最寄入浴 -->
-              <tr>
-                <th class="cat-blue">最寄入浴</th>
-                <td class="sub-lbl">距離</td>
-                <td>${fmt(hsDist)}</td>
-                <td class="sub-lbl">対象店名</td>
-                <td colspan="3" style="text-align:left; padding:0 6px;">${hsHtml}</td>
-              </tr>
+                <!-- 通信 -->
+                <tr>
+                  <th class="cat-blue bg-tel-cat">通信</th>
+                  <td class="sub-lbl bg-tel-sub">Wi-Fi</td>
+                  <td>${fmt(tWifi)}</td>
+                  <td class="sub-lbl bg-tel-sub">ｸﾚｼﾞｯﾄ</td>
+                  <td>${fmt(tCard)}</td>
+                  <td class="sub-lbl bg-tel-sub">QR等</td>
+                  <td>${fmt(tQr)}</td>
+                </tr>
 
-              <!-- 16行目：その他 -->
-              <tr>
-                <th class="cat-blue">その他</th>
-                <td colspan="4" style="text-align:left; padding:0 8px;">${fmt(st.other)}</td>
-                <td class="sub-lbl">最終訪問</td>
-                <td style="font-weight:bold;">${fmt(lastVisitVal)}</td>
-              </tr>
+                <!-- 施設 -->
+                <tr>
+                  <th class="cat-blue bg-fac-cat" rowspan="3">施設</th>
+                  <td class="sub-lbl bg-fac-sub">案内所</td>
+                  <td>${fmt(fInfo)}</td>
+                  <td class="sub-lbl bg-fac-sub">内休憩</td>
+                  <td>${fmt(fInRest)}</td>
+                  <td class="sub-lbl bg-fac-sub">外休憩</td>
+                  <td>${fmt(fOutRest)}</td>
+                </tr>
+                <tr>
+                  <td class="sub-lbl bg-fac-sub">授乳専用</td>
+                  <td>${fmt(fNursing)}</td>
+                  <td class="sub-lbl bg-fac-sub">ｷｯｽﾞｴﾘｱ</td>
+                  <td>${fmt(fKids)}</td>
+                  <td class="sub-lbl bg-fac-sub">ホテル</td>
+                  <td>${fmt(aHotel)}</td>
+                </tr>
+                <tr>
+                  <td class="sub-lbl bg-fac-sub">公園</td>
+                  <td>${fmt(aPark)}</td>
+                  <td class="sub-lbl bg-fac-sub">ﾊﾟｰｸｺﾞﾙﾌ</td>
+                  <td>${fmt(aGolf)}</td>
+                  <td class="sub-lbl bg-fac-sub">ﾄﾞｯｸﾞﾗﾝ</td>
+                  <td>${fmt(aDog)}</td>
+                </tr>
+
+                <!-- 最寄入浴 -->
+                <tr>
+                  <th class="cat-blue bg-spa-cat">最寄入浴</th>
+                  <td class="sub-lbl bg-spa-sub">距離</td>
+                  <td>${fmt(hsDist)}</td>
+                  <td class="sub-lbl bg-spa-sub">対象店名</td>
+                  <td colspan="3" style="text-align:left; padding:0 6px;">${hsHtml}</td>
+                </tr>
+
+                <!-- その他 -->
+                <tr>
+                  <th class="cat-blue bg-oth-cat">その他</th>
+                  <td colspan="4" style="text-align:left; padding:0 8px;">${fmt(st.other)}</td>
+                  <td class="sub-lbl bg-oth-sub">最終訪問</td>
+                  <td style="font-weight:bold;">${fmt(lastVisitVal)}</td>
+                </tr>
+              </tbody>
             </table>
           </div>
         `;
@@ -1226,6 +1325,19 @@
         `;
         container.innerHTML += blockWithTopLink;
       });
+    }
+
+    // 詳細情報アコーディオン開閉関数
+    function toggleStationDetail(stationId) {
+      const body = document.getElementById(`st_detail_${stationId}`);
+      const btn = document.getElementById(`st_detail_btn_${stationId}`);
+      if (!body || !btn) return;
+
+      const isHidden = body.style.display === 'none';
+      body.style.display = isHidden ? 'table-row-group' : 'none';
+      btn.textContent = isHidden
+        ? '▲ 詳細情報（食事・売店・通信・施設・温泉）を閉じる'
+        : '▼ 詳細情報（食事・売店・通信・施設・温泉）を表示';
     }
 
     // 凡例モーダルの開閉関数
@@ -1242,6 +1354,57 @@
         closeLegendModal();
       }
     }
+
+    // ==========================================
+    // 写真スライドモーダル制御
+    // ==========================================
+    const PHOTO_LABELS = {
+      1: "① 道の駅の外観",
+      2: "② 道の駅の情報・地図",
+      3: "③ 街の情報",
+      5: "⑤ その他"
+    };
+    let currentPhotoList = [];
+    let currentPhotoIdx = 0;
+
+    function openPhotoModal(stationId) {
+      const st = rawData.find(s => s.id === stationId);
+      if (!st || !st.photos || st.photos.length === 0) return;
+
+      currentPhotoList = st.photos.map(p => ({
+        src: p.src,
+        label: `${st.name} ｜ ${PHOTO_LABELS[p.num] || '写真'}`
+      }));
+      currentPhotoIdx = 0;
+      updatePhotoSlide();
+      document.getElementById('photoModal').style.display = 'flex';
+    }
+
+    function updatePhotoSlide() {
+      const item = currentPhotoList[currentPhotoIdx];
+      document.getElementById('photoModalImg').src = item.src;
+      document.getElementById('photoCaption').textContent =
+        `${item.label} （${currentPhotoIdx + 1} / ${currentPhotoList.length}）`;
+    }
+
+    function changePhotoSlide(step) {
+      if (currentPhotoList.length <= 1) return;
+      currentPhotoIdx = (currentPhotoIdx + step + currentPhotoList.length) % currentPhotoList.length;
+      updatePhotoSlide();
+    }
+
+    function closePhotoModal() {
+      document.getElementById('photoModal').style.display = 'none';
+    }
+
+    // スマホの左右スワイプ操作対応
+    let touchStartX = 0;
+    const stageEl = document.getElementById('photoStage');
+    stageEl.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+    stageEl.addEventListener('touchend', e => {
+      const diff = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(diff) > 40) changePhotoSlide(diff < 0 ? 1 : -1);
+    }, { passive: true });
 
     initData();
   </script>
